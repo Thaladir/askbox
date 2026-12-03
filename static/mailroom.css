@@ -1,0 +1,60 @@
+/* Shared stationery, from the box cover down to its individual replies. */
+.mast { border: 0; }
+.mast-inner { position: relative; min-height: 64px; }
+.mast-inner::after { content: ''; position: absolute; inset: auto 20px 0; border-bottom: 1px solid var(--line); }
+.brand .mail { color: var(--accent); }
+.nav { color: var(--ink-2); }
+.box-cover {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(112px, 34%);
+  align-items: center;
+  gap: 0 8px;
+  padding: 24px;
+  background: var(--accent-bg);
+  border-radius: 12px;
+}
+.box-cover::after {
+  content: ''; position: absolute; inset: auto 12px 0; height: 4px;
+  background: radial-gradient(circle at 4px 4px, var(--paper) 3px, transparent 3.6px) 0 0 / 12px 4px repeat-x;
+}
+.cover-copy { min-width: 0; padding-block: 4px; }
+.box-cover h1 { font-family: var(--serif); font-size: 26px; font-weight: 700; margin: 8px 0; }
+.receiving, .recipient { font-size: 13px; color: var(--ink-2); }
+.receiving { display: flex; align-items: center; gap: 8px; }
+.receiving::before { content: ''; width: 16px; height: 1px; background: currentColor; }
+.recipient strong { font: 600 19px/1.35 var(--serif); margin-left: 4px; color: var(--ink); }
+.box-art { width: 100%; height: auto; justify-self: end; }
+.cover-note { grid-column: 1 / -1; padding-top: 12px; margin-top: 12px; border-top: 1px dashed var(--ink-3); font-size: 15px; color: var(--ink-2); white-space: pre-line; }
+.mail-section { margin-top: 32px; }
+.rule-heading { display: flex; align-items: baseline; gap: 12px; }
+.rule-heading h2 { font-size: 22px; }
+.rule-heading::after { content: ''; height: 1px; background: var(--line); align-self: center; flex: 1; }
+.rule-heading > span { order: 1; color: var(--ink-2); font-size: 13px; white-space: nowrap; }
+.empty-note { color: var(--ink-2); margin-top: 8px; font-size: 14px; }
+.compose.stationery { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-top: 16px; }
+.letterhead label { display: block; font: 600 19px/1.6 var(--serif); }
+.compose.stationery textarea {
+  width: 100%; min-height: 96px; margin: 8px 0 0; padding: 0 4px; line-height: 32px;
+  font-size: 16px; font-weight: 400; border: 0; border-radius: 0; resize: vertical;
+  background: repeating-linear-gradient(to bottom, transparent 0 31px, var(--line) 31px 32px);
+}
+.compose.stationery textarea:focus { outline: 1px solid var(--accent); outline-offset: 2px; }
+.stationery .form-meta { margin: 8px 0 20px; align-items: baseline; }
+.stationery output { font: 12px/1.5 ui-monospace, monospace; white-space: nowrap; }
+.dispatch { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--line); }
+.dispatch .small { font-size: 13px; letter-spacing: normal; }
+.stationery .dispatch .primary { width: auto; flex: none; min-height: 44px; margin: 0 0 0 auto; padding: 8px 16px; }
+.dispatch button span { margin-left: 4px; }
+.letter-entry > .meta { margin: 0 0 8px; color: var(--ink-2); }
+.letter-entry h3 { font-weight: 550; }
+.reply .byline { font: 600 15px/1.6 var(--serif); }
+.box-footer { text-align: right; padding: 20px 0; }
+.box-footer a { color: var(--ink-2); font-size: 13px; text-decoration: none; }
+.box-footer a:hover, .nav:hover { text-decoration: underline; }
+.landing-actions { margin-top: 20px; }
+@media (max-width: 420px) {
+  .box-cover, .compose.stationery { padding: 16px; }
+  .mast-inner { min-height: 56px; }
+  .sheet-inner .stationery { border: 0; padding-inline: 0; }
+}

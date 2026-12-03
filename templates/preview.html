@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5F5EF">
+  <title>周末聊聊 · 匿名提问箱预览</title>
+  <link rel="stylesheet" href="static/preview.css">
+  <link rel="stylesheet" href="static/site.css">
+  <link rel="stylesheet" href="static/simple.css">
+  <script src="static/preview.js" defer></script>
+</head>
+<body data-account="{{ g.user.id if g.user else '' }}" data-name="{{ g.user.name if g.user else '' }}">
+  <header class="mast"><div class="wrap mast-inner">
+    <a class="brand" href="/" aria-label="匿名提问箱分享页">匿名提问箱</a>
+    <a class="nav" href="#mine" id="nav">我的提问</a>
+  </div></header>
+  <main class="wrap">
+    <section id="box">
+      <header class="box-header"><h1>周末聊聊</h1><p class="owner">箱主 · 林间</p><p class="box-intro">爬山、读书，还有周末去哪儿玩，都可以问我。</p></header>
+      <section id="feed"><h2 class="list-title">公开问答 <span id="count"></span></h2><div id="letters"></div></section>
+      <div id="empty-preview" hidden>{% if g.user %}<form class="compose ask-form" data-compose></form>{% else %}<div class="actions"><a class="button primary" href="{{ login_url }}">登录后提问</a></div>{% endif %}<p class="empty-note">还没有公开问答，你可以第一个问。</p></div>
+      <footer class="box-footer"><a href="/">创建我的提问箱</a></footer>
+      {% if g.user %}<button class="primary floating" id="open" type="button" hidden>我也想问</button>{% else %}<a class="button primary floating" id="open" href="{{ login_url }}" hidden>登录后提问</a>{% endif %}
+    </section>
+    <section id="mine" hidden><h1>我的提问</h1><p class="small">预览中的提问仅保存在当前浏览器。</p><div id="records"></div><a class="text-link" href="#box">返回周末聊聊</a></section>
+  </main>
+  {% if g.user %}<dialog aria-labelledby="compose-title" id="sheet"><div class="sheet-inner"><div class="section-head"><h2 id="compose-title">问问林间</h2><button id="close" type="button" aria-label="关闭提问弹层">关闭</button></div><form class="compose ask-form" data-compose></form></div></dialog>
+  <div role="status" class="toast" hidden id="notice"></div>
+  <template id="editor">
+    <textarea aria-label="你的问题" name="question" required maxlength="500" rows="3" placeholder="有什么想问的？"></textarea>
+    <div class="form-meta"><span>提问化名 · {{ g.user.name }}</span><output>0 / 500</output></div>
+    <div class="submit-row"><p class="small">预览中的问题仅自己可见。</p><button class="primary" type="submit">提问</button></div>
+  </template>
+  {% endif %}<template id="entry"><article class="entry"><h3></h3><p class="meta"><span class="author"></span> · <span class="date"></span><span class="new" hidden>新</span></p><div class="reply"><div class="byline">林间 回答</div><p></p></div></article></template>
+</body>
+</html>

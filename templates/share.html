@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}{{ box.title }} · {{ box.owner }}的提问箱{% endblock %}
+{% block head %}
+<meta property="og:title" content="{{ box.title }} · {{ box.owner }}的提问箱">
+<meta property="og:description" content="{{ box.intro or '有什么想问的？' }}">
+<meta property="og:image" content="{{ address.split('/s/')[0] }}/og/{{ box.token }}.png">
+{% endblock %}
+{% macro compose() %}
+<form method="post" class="compose ask-form" action="{{ url_for('share', token=box.token) }}">
+  {{ csrf() }}
+  <textarea name="content" aria-label="你的问题" maxlength="500" required rows="3" placeholder="有什么想问的？"></textarea>
+  <div class="form-meta"><span>提问化名 · {{ g.user.name }}</span><output>0 / 500</output></div>
+  <div class="submit-row"><p class="small">由箱主决定是否公开回答。</p><button type="submit" class="primary">提问</button></div>
+</form>
+{% endmacro %}
+{% block main %}
+<header class="box-header">
+  <h1>{{ box.title }}</h1><p class="owner">箱主 · {{ box.owner }}</p>
+  {% if box.intro %}<p class="box-intro">{{ box.intro }}</p>{% endif %}
+  {% if not box.is_open %}<p class="small">已暂停提问</p>{% endif %}
+</header>
+{% if not total and box.is_open and not is_owner %}
+  {% if g.user %}{{ compose() }}{% else %}<div class="actions"><a class="button primary" href="{{ url_for('login', next=request.path) }}">登录后提问</a></div>{% endif %}
+{% endif %}
+{% if total %}
+<section aria-labelledby="questions-title">
+  <h2 class="list-title" id="questions-title">公开问答 <span>{{ total }}</span></h2>
+  {% for row in rows %}
+  <article class="entry"><h3>{{ row.content }}</h3><p class="meta">{{ row.author }} · {{ row.created_at|stampdate }} {% if now-row.updated_at < 86400 %}<span class="new">新</span>{% endif %}</p><div class="reply"><div class="byline">{{ box.owner }} 回答</div><p>{{ row.answer }}</p></div></article>
+  {% endfor %}
+  {% if page > 1 or page*20 < total %}<nav class="actions">{% if page > 1 %}<a href="?page={{ page-1 }}">上一页</a>{% endif %}{% if page*20 < total %}<a href="?page={{ page+1 }}">下一页</a>{% endif %}</nav>{% endif %}
+</section>
+{% else %}<p class="empty-note">{{ '还没有公开问答，你可以第一个问。' if box.is_open and not is_owner else '还没有公开问答。' }}</p>{% endif %}
+<footer class="box-footer">
+  {% if is_owner %}<a href="{{ url_for('admin', box_id=box.id) }}">管理我的提问箱</a>
+  {% else %}<a href="/">创建我的提问箱</a>{% endif %}
+</footer>
+{% if box.is_open and total and not g.user %}
+<a class="button primary floating" href="{{ url_for('login', next=request.path) }}">登录后提问</a>
+{% elif box.is_open and total and not is_owner %}
+<button class="primary floating" id="open" type="button">我也想问</button>
+<dialog id="sheet" aria-labelledby="compose-title"><div class="sheet-inner"><div class="section-head"><h2 id="compose-title">问问{{ box.owner }}</h2><button id="close" type="button">关闭</button></div>{{ compose() }}</div></dialog>
+{% endif %}
+{% endblock %}

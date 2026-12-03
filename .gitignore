@@ -1,0 +1,16 @@
+.venv/
+instance/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Private runtime data and local project notes
+askbox-data/
+backups/
+*.sqlite3*
+session.key
+.env
+.env.*
+*.zip
+*.docx
+提问箱-开发提示词*.md

@@ -1,0 +1,25 @@
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 95% 0%, rgba(82, 108, 99, .13), transparent 58%) top / 100% 320px no-repeat, var(--paper);
+}
+h1, h2, .brand { font-family: var(--serif); letter-spacing: .04em; }
+.brand { font-weight: 650; font-size: 17px; }
+.nav, .box-footer a { color: var(--ink-2); text-decoration: none; }
+.mast { border-bottom: 1px solid var(--line); }
+.mast-inner { min-height: 56px; }
+main.wrap { padding-top: 24px; }
+.box-header { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.owner, .box-intro, .box-header .small { margin-top: 8px; }
+.owner, .empty-note { font-size: 14px; color: var(--ink-2); }
+.box-intro { white-space: pre-line; }
+.compose.ask-form { margin-top: 20px; }
+.compose.ask-form textarea { margin: 0; background: var(--paper); padding: 12px; }
+.form-meta { align-items: baseline; }
+.form-meta output { white-space: nowrap; }
+.submit-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.submit-row .primary { width: auto; min-width: 88px; margin: 0; }
+.empty-note, .list-title { margin-top: 24px; }
+.list-title { font-size: 18px; }
+.list-title span { font-size: 14px; font-weight: 400; color: var(--ink-2); }
+.box-footer { margin-top: 24px; font-size: 13px; }
+.box-footer a:hover, .nav:hover { text-decoration: underline; }

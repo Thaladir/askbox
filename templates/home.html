@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block main %}
+{% if not g.user %}<h1>让朋友问你问题</h1><p class="lead">分享提问箱，朋友登录后就能用化名提问。</p>
+<div class="actions"><a class="button primary" href="/register">创建我的提问箱</a><a class="button" href="/login">登录</a></div>
+{% else %}<div class="section-head"><h1>我的提问箱</h1><form method="post" action="/logout">{{ csrf() }}<button>退出登录</button></form></div><p class="small">箱主 · {{ g.user.name }}</p>
+{% for box in boxes %}<article class="entry"><h2><a href="{{ url_for('admin',box_id=box.id) }}">{{ box.title }}</a></h2><p class="small">{{ box.pending }} 条待回答 · {{ '正在接收提问' if box.is_open else '已暂停提问' }}</p><a class="text-link" href="{{ url_for('admin',box_id=box.id) }}">管理与分享</a></article>{% endfor %}
+<section class="panel"><h2>创建提问箱</h2><form method="post" action="/boxes" class="stack">{{ csrf() }}<label>箱子标题<input name="title" maxlength="40" placeholder="比如：周末聊聊" required></label><label>一句话介绍（选填）<textarea name="intro" rows="2" maxlength="100" placeholder="想和朋友聊点什么？"></textarea></label><button class="primary">创建并邀请朋友</button></form></section>{% endif %}{% endblock %}
